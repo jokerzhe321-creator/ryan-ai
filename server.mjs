@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { serveGolf } from './golf/relay.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 const origin = 'https://jokerzhe321-creator.github.io';
@@ -12,6 +13,11 @@ http.createServer(async (req, res) => {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(data));
   };
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  if (pathname === '/golf' || pathname.startsWith('/golf/')) {
+    try { await serveGolf(req, res, pathname); } catch { if (!res.headersSent) reply(500, {}); }
+    return;
+  }
   if (req.url === '/health') return reply(200, { ready: true });
   if (req.url !== '/chat') return reply(404, {});
   if (req.headers.origin && req.headers.origin !== origin) return reply(403, {});

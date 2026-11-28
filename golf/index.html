@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>小蓝 · 球房回放</title>
+<style>
+  :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#121a16;color:#f4efe1}
+  *{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}
+  main{max-width:1140px;margin:auto;padding:clamp(18px,5vw,54px)}
+  header{border-bottom:1px solid #3c4b40;padding-bottom:24px} h1{font-size:clamp(32px,6vw,58px);margin:0 0 8px}
+  h2{margin:0 0 12px} p{color:#c4cec0;line-height:1.6}
+  section{margin:24px 0;padding:24px;background:#1d2b23;border-radius:16px}
+  button,input,textarea{font:inherit} button{border:1px solid #718474;border-radius:9px;background:#253b2d;color:#fff;padding:12px 16px;cursor:pointer}
+  button.primary{background:#e1e6c9;color:#15261b;border-color:transparent;font-weight:700}
+  button:disabled{opacity:.5;cursor:default} textarea,input[type=url]{display:block;width:100%;padding:11px;background:#101912;color:#fff;border:1px solid #627065;border-radius:7px}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+  label{display:block;margin:10px 0} .panels{display:flex;gap:12px;align-items:start}.panels>div{flex:1;min-width:0}
+  video{width:100%;display:block;aspect-ratio:16/9;background:#09110b;border-radius:9px;margin-top:8px}
+  [data-screen] main{max-width:1600px} [data-screen] .panels{min-height:min(50vh,500px)}
+  @media(max-width:600px){section{padding:16px}}
+</style>
+<main>
+  <header><h1>小蓝 · 球房回放</h1><p id="subtitle">用两段已有视频，测试 iPad 能否控制另一块屏幕。</p></header>
+  <section id="controller" hidden>
+    <h2>iPad 控制台</h2>
+    <div class="actions"><button class="primary" id="create">创建测试房间</button></div>
+    <div id="links" hidden>
+      <label for="screenLink">播放屏链接</label>
+      <input id="screenLink" type="url" readonly>
+      <div class="actions"><button id="copy">复制链接</button><button id="share" hidden>分享链接</button></div>
+      <p id="connection" role="status"></p>
+    </div>
+    <div id="commands" hidden>
+      <div class="actions">
+        <button class="primary" id="voice">说一句</button>
+        <button data-command="正面慢放">正面慢放</button><button data-command="后方慢放">后方慢放</button>
+        <button data-command="双画面慢放">双画面</button><button data-command="暂停">暂停</button><button data-command="重播">重播</button>
+      </div>
+      <form id="textForm"><label for="phrase">也可以输入一句话</label><textarea rows="2" maxlength="160" id="phrase" placeholder="例如：把刚才那杆正面慢放"></textarea><div class="actions"><button>执行</button></div></form>
+    </div>
+    <p id="reply" role="status"></p>
+  </section>
+  <section id="display" hidden>
+    <h2>播放屏</h2>
+    <p>分别选择同一杆、起点已对齐的正面和后方视频。视频留在这台设备。</p>
+    <div class="actions"><label>正面 <input type="file" id="frontFile" accept="video/*"></label><label>后方 <input type="file" id="rearFile" accept="video/*"></label></div>
+    <p id="screenStatus" role="status"></p>
+    <div class="panels">
+      <div id="frontPanel">正面<video id="front" playsinline muted></video></div>
+      <div id="rearPanel">后方<video id="rear" playsinline muted></video></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="replay.js"></script>
+</html>
